@@ -168,7 +168,7 @@
                 }
                 // Fade dots out toward the bottom so the field blends into the page.
                 glow *= Math.min(1, (h - d.y) / 160);
-                ctx.fillStyle = `rgba(255,255,255,${Math.max(glow, 0).toFixed(3)})`;
+                ctx.fillStyle = `rgba(0,0,0,${Math.max(glow, 0).toFixed(3)})`;
                 ctx.beginPath();
                 ctx.arc(x, y, r, 0, Math.PI * 2);
                 ctx.fill();
