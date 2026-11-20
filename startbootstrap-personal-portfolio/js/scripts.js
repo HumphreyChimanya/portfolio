@@ -109,7 +109,7 @@
             filterButtons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
             let shown = 0;
             projects.forEach((p) => {
-                const match = cat === 'all' || p.dataset.cat === cat;
+                const match = cat === 'all' || p.dataset.cat.split(' ').includes(cat);
                 p.hidden = !match;
                 if (match) {
                     shown += 1;
