@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="AgriGuard: a farm intelligence app for smallholder farmers in Zambia, built by Humphrey Chimanya." />
+    <meta name="theme-color" content="#ffffff" />
+    <title>AgriGuard case study: Humphrey Chimanya</title>
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;display=swap" rel="stylesheet" />
+    <link href="css/styles.css" rel="stylesheet" />
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-nav">
+        <div class="wrap nav-inner">
+            <a class="brand" href="index.html">
+                <span class="brand-mark" aria-hidden="true">HC</span>
+                Humphrey Chimanya
+            </a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu">Menu</button>
+            <nav class="nav-menu" id="site-menu" aria-label="Main">
+                <a href="projects.html" aria-current="page">Work</a>
+                <a href="resume.html">Experience</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main" class="wrap">
+        <header class="page-head ag-head">
+            <div>
+                <p class="ag-kicker rise" style="--d:.05s">Case study</p>
+                <h1 class="split">AgriGuard</h1>
+                <p class="rise" style="--d:.45s">Farm intelligence for smallholder farmers in Zambia. Diagnose crop problems from a phone photo or a drone flight, plan fields, check the weather, and find local suppliers, with advice in English, Swahili, Nyanja or Bemba.</p>
+                <div class="actions rise" style="--d:.6s">
+                    <a class="button button-solid" href="https://github.com/HumphreyChimanya/Agriguard-app" target="_blank" rel="noreferrer">View code on GitHub</a>
+                    <a class="button button-line" href="#how">How it works</a>
+                </div>
+            </div>
+            <div class="gyro gyro-light" data-tilt="14" aria-hidden="true">
+                <div class="gyro-ring r1"></div>
+                <div class="gyro-ring r2"></div>
+                <div class="gyro-ring r3"></div>
+                <div class="gyro-ring r4"></div>
+                <svg class="gyro-leaf" viewBox="60 55 80 95">
+                    <path d="M100 62c-22 14-30 36-22 58 6 14 18 20 22 22 4-2 16-8 22-22 8-22 0-44-22-58z" fill="#000"/>
+                    <path d="M100 74v66M100 98l-12-10M100 112l13-11M100 126l-10-7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+            </div>
+        </header>
+
+        <dl class="ag-facts" data-reveal>
+            <div><dt>Type</dt><dd>Fullstack web app with AI</dd></div>
+            <div><dt>Languages</dt><dd>English, Swahili, Nyanja, Bemba</dd></div>
+            <div><dt>Stack</dt><dd>Node.js, Express, PostgreSQL</dd></div>
+            <div><dt>Automated checks</dt><dd>51 backend, 26 front end</dd></div>
+        </dl>
+
+        <section class="block" data-reveal aria-labelledby="ag-what">
+            <h2 id="ag-what">What it does</h2>
+            <div class="ag-features">
+                <article data-tilt="6">
+                    <h3>Pest and disease check</h3>
+                    <p>A farmer photographs a leaf. A vision model reads what is visibly there and a text model writes treatment advice in the farmer’s language, with a reminder to confirm with an extension officer before spraying.</p>
+                </article>
+                <article data-tilt="6">
+                    <h3>Drone imagery</h3>
+                    <p>Upload a field photo, a video or a close-up. The app splits the field into zones, flags yellowing, water stress, bare patches, weeds or lodging, and suggests where to walk and check.</p>
+                </article>
+                <article data-tilt="6">
+                    <h3>Field and erosion mapper</h3>
+                    <p>Draw a field boundary on the terrain. The app estimates slope from elevation contours and scores soil loss with the RUSLE equation, A = R × K × LS × C × P.</p>
+                </article>
+                <article data-tilt="6">
+                    <h3>Yield and irrigation planner</h3>
+                    <p>Compare a rain-only month with a planned irrigation schedule, then get a fertiliser plan that changes with soil fertility and the yield target.</p>
+                </article>
+                <article data-tilt="6">
+                    <h3>Agronomist assistant</h3>
+                    <p>Ask by typing or speaking in English, Swahili, Bemba or Nyanja. Common questions get instant built-in answers.</p>
+                </article>
+                <article data-tilt="6">
+                    <h3>Live weather</h3>
+                    <p>A five-day forecast for the farmer’s location from Open-Meteo, cached for 15 minutes, next to the typical rainfall calendar and maize planting window.</p>
+                </article>
+                <article data-tilt="6">
+                    <h3>Nearby agrodealers</h3>
+                    <p>A map of participating suppliers near the farmer, with distance, products, contact options and OpenStreetMap directions.</p>
+                </article>
+                <article data-tilt="6">
+                    <h3>Accounts and history</h3>
+                    <p>Farmers save fields and past diagnoses. Visitors without an account can still use the sample leaves, field map, planner and built-in answers.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="block" id="how" data-reveal aria-labelledby="ag-how">
+            <h2 id="ag-how">How it works</h2>
+            <div>
+                <h3 class="ag-sub">Leaf photo</h3>
+                <ol class="pipeline" aria-label="Leaf photo diagnosis steps">
+                    <li><b>Photo</b><span>Taken on the farmer’s phone</span></li>
+                    <li><b>Vision model</b><span>Lists visible symptoms and likely causes with confidence</span></li>
+                    <li><b>Text model</b><span>Writes advice in one of four languages</span></li>
+                    <li><b>Saved</b><span>Stored in the farmer’s history</span></li>
+                </ol>
+                <h3 class="ag-sub">Drone field photo or video</h3>
+                <ol class="pipeline" aria-label="Drone analysis steps">
+                    <li><b>Upload</b><span>Photo, or video in the browser</span></li>
+                    <li><b>Split</b><span>Photo into a 2x2 to 4x4 grid; video into 4 to 8 frames</span></li>
+                    <li><b>Score</b><span>Each zone rated 0 to 3 for condition</span></li>
+                    <li><b>Plan</b><span>A scouting plan shown as a colour grid over the field</span></li>
+                </ol>
+                <p class="ag-note">The video itself is never uploaded, only the selected frames. GPS data in a drone photo is read in the browser, never sent to the server, and is used to place the zones on a map.</p>
+            </div>
+        </section>
+
+        <section class="block" data-reveal aria-labelledby="ag-eng">
+            <h2 id="ag-eng">Engineering</h2>
+            <div class="ag-eng">
+                <div>
+                    <h3>Security</h3>
+                    <ul>
+                        <li>Passwords hashed with scrypt</li>
+                        <li>Session tokens stored only as SHA-256 hashes</li>
+                        <li>HttpOnly, SameSite cookies, Secure behind HTTPS</li>
+                        <li>Origin and custom-header check on every change</li>
+                        <li>Login lockout after five failed attempts</li>
+                        <li>Full data deletion when an account is deleted</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Cost and reliability</h3>
+                    <ul>
+                        <li>Daily AI limits per farmer, refunded when a call fails</li>
+                        <li>Higher limits for extension officers and admins</li>
+                        <li>Rate limits on sign-in, weather and AI routes</li>
+                        <li>Postgres storage, so data survives restarts on hosts like Heroku</li>
+                        <li>Falls back to demo content when no AI key is set</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Testing</h3>
+                    <ul>
+                        <li>51 backend checks against mock weather and AI services</li>
+                        <li>26 checks that drive the real front end in jsdom</li>
+                        <li>Docker image and Compose file for local Postgres</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="block" data-reveal aria-labelledby="ag-limits">
+            <h2 id="ag-limits">Honest limits</h2>
+            <div>
+                <p class="ag-lead">AgriGuard is careful about what the AI can and cannot see.</p>
+                <ul class="ag-limits">
+                    <li>From 30 metres or higher, the AI cannot see pests or leaf spots. It only flags areas worth walking to, and never names a pest or disease from altitude.</li>
+                    <li>Zone positions on the map are estimates from the photo’s GPS point and flight height, not a survey.</li>
+                    <li>There is no live drone control, photo stitching, or multispectral analysis.</li>
+                    <li>Advice is a starting point. The app tells farmers to confirm with an extension officer and follow product labels.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="block" data-reveal aria-labelledby="ag-stack">
+            <h2 id="ag-stack">Built with</h2>
+            <div>
+                <ul class="tags ag-tags">
+                    <li>Node.js</li><li>Express</li><li>PostgreSQL</li><li>Mistral vision and text models</li><li>Open-Meteo</li><li>Leaflet</li><li>Chart.js</li><li>Three.js</li><li>Helmet</li><li>Docker</li><li>jsdom</li>
+                </ul>
+                <div class="actions">
+                    <a class="button button-solid" href="https://github.com/HumphreyChimanya/Agriguard-app" target="_blank" rel="noreferrer">View code on GitHub</a>
+                    <a class="button button-line" href="projects.html">See other projects</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap footer-inner">
+            <span>© 2026 Humphrey Chimanya</span>
+            <nav aria-label="Elsewhere">
+                <a href="https://www.linkedin.com/in/humphrey-chimanya-567961293" target="_blank" rel="noreferrer">LinkedIn</a>
+                <a href="https://github.com/HumphreyChimanya" target="_blank" rel="noreferrer">GitHub</a>
+                <a href="mailto:chimanyahumphrey704@gmail.com">Email</a>
+            </nav>
+        </div>
+    </footer>
+    <script src="js/scripts.js"></script>
+</body>
+</html>

@@ -47,7 +47,7 @@
                 </dl>
             </div>
 
-            <figure class="portrait-frame">
+            <figure class="portrait-frame" data-tilt="10">
                 <img src="assets/WhatsApp%20Image%202026-09-08%20at%2018.45.38.jpeg" alt="Humphrey Chimanya" width="567" height="1008" />
                 <span class="corner tl" aria-hidden="true"></span><span class="corner tr" aria-hidden="true"></span><span class="corner bl" aria-hidden="true"></span><span class="corner br" aria-hidden="true"></span>
             </figure>
@@ -63,14 +63,14 @@
         <section class="wrap section" aria-labelledby="practice-head">
             <h2 class="section-head" id="practice-head" data-reveal="wipe">Two skill sets, one way of working.</h2>
             <div class="practice">
-                <div data-reveal>
+                <div data-reveal data-tilt="6">
                     <h3>Fullstack development</h3>
                     <p>I build applications end to end: clear interfaces, dependable application logic, and data pipelines that keep running without someone babysitting them.</p>
                     <ul aria-label="Development skills">
                         <li>Python</li><li>SQL</li><li>Web applications</li><li>Automation</li>
                     </ul>
                 </div>
-                <div data-reveal style="--d:.15s">
+                <div data-reveal data-tilt="6" style="--d:.15s">
                     <h3>Data science</h3>
                     <p>I clean messy data, test what it actually says, and build models and charts that make the next decision easier to see.</p>
                     <ul aria-label="Data skills">
@@ -85,21 +85,23 @@
                 <div data-reveal>
                     <p class="kicker">Featured project</p>
                     <h2 id="feature-head">AgriGuard: crop problems diagnosed from a phone photo or a drone flight.</h2>
-                    <p>A farm app for Zambian farmers. It diagnoses leaf photos with a vision model, gives advice in English, Swahili, Nyanja or Bemba, flags problem zones in drone imagery, shows live weather, and points farmers to nearby agrodealers.</p>
+                    <p>Farm intelligence for smallholder farmers in Zambia. It diagnoses leaf photos with a vision model, scans drone imagery for problem zones, maps field erosion, plans irrigation and fertiliser, and points farmers to nearby agrodealers, with advice in English, Swahili, Nyanja or Bemba.</p>
                     <ul class="feature-stack" aria-label="Built with"><li>Node.js</li><li>Express</li><li>PostgreSQL</li><li>Mistral vision models</li><li>Open-Meteo</li><li>Leaflet</li></ul>
                     <div class="actions">
-                        <a class="button" href="https://github.com/HumphreyChimanya/Agriguard-app" target="_blank" rel="noreferrer">View code on GitHub</a>
-                        <a class="button button-ghost-light" href="projects.html">See all projects</a>
+                        <a class="button" href="agriguard.html">Read the case study</a>
+                        <a class="button button-ghost-light" href="https://github.com/HumphreyChimanya/Agriguard-app" target="_blank" rel="noreferrer">View code on GitHub</a>
                     </div>
                 </div>
-                <svg class="leaf-rings" data-reveal="draw" viewBox="0 0 200 200" aria-hidden="true">
-                    <circle cx="100" cy="100" r="94" class="ring" pathLength="1" fill="none" stroke="#fff" stroke-width="1.5"/>
-                    <circle cx="98" cy="102" r="80" class="ring" pathLength="1" fill="none" stroke="#fff" stroke-width="1"/>
-                    <circle cx="101" cy="99" r="68" class="ring" pathLength="1" fill="none" stroke="#fff" stroke-width="3"/>
-                    <circle cx="99" cy="101" r="53" class="ring" pathLength="1" fill="none" stroke="#fff" stroke-width="1"/>
-                    <path d="M100 62c-22 14-30 36-22 58 6 14 18 20 22 22 4-2 16-8 22-22 8-22 0-44-22-58z" fill="#fff"/>
-                    <path d="M100 74v66M100 98l-12-10M100 112l13-11M100 126l-10-7" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round"/>
-                </svg>
+                <div class="gyro" data-tilt="14" aria-hidden="true">
+                    <div class="gyro-ring r1"></div>
+                    <div class="gyro-ring r2"></div>
+                    <div class="gyro-ring r3"></div>
+                    <div class="gyro-ring r4"></div>
+                    <svg class="gyro-leaf" viewBox="60 55 80 95">
+                        <path d="M100 62c-22 14-30 36-22 58 6 14 18 20 22 22 4-2 16-8 22-22 8-22 0-44-22-58z" fill="#fff"/>
+                        <path d="M100 74v66M100 98l-12-10M100 112l13-11M100 126l-10-7" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round"/>
+                    </svg>
+                </div>
             </div>
         </section>
 

@@ -122,56 +122,70 @@
         });
     });
 
-    /* ---------- Hero dot field: a grid of points that ripples away from the cursor ---------- */
+    /* ---------- Hero: 3D wave terrain of points, drawn with a perspective projection ---------- */
     const canvas = document.querySelector('.field');
     if (canvas && canvas.getContext) {
         const ctx = canvas.getContext('2d');
         const stage = canvas.parentElement;
-        const GAP = 28;
-        let w = 0, h = 0, dpr = 1, dots = [], running = false, frame = 0;
-        const pointer = { x: -9999, y: -9999, active: false };
+        const COLS = 64, ROWS = 34;          // grid resolution
+        const SPAN_X = 1800, SPAN_Z = 1400;  // world size of the terrain
+        let w = 0, h = 0, dpr = 1, running = false, frame = 0;
+        // Camera tilt eases toward the pointer; ripple centre follows it on the terrain.
+        const cam = { yaw: 0, pitch: 0, tYaw: 0, tPitch: 0 };
+        const ripple = { x: 0, z: 0, strength: 0, target: 0 };
 
-        const build = () => {
+        const resize = () => {
             dpr = Math.min(window.devicePixelRatio || 1, 2);
             w = stage.clientWidth; h = stage.clientHeight;
             canvas.width = w * dpr; canvas.height = h * dpr;
             canvas.style.width = w + 'px'; canvas.style.height = h + 'px';
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-            dots = [];
-            for (let y = GAP / 2; y < h; y += GAP) {
-                for (let x = GAP / 2; x < w; x += GAP) dots.push({ x, y });
-            }
             if (!running) draw(0);
         };
 
         const draw = (time) => {
+            const t = reduceMotion ? 0 : time / 1000;
+            cam.yaw += (cam.tYaw - cam.yaw) * 0.05;
+            cam.pitch += (cam.tPitch - cam.pitch) * 0.05;
+            ripple.strength += (ripple.target - ripple.strength) * 0.06;
             ctx.clearRect(0, 0, w, h);
-            const t = time / 1000;
-            for (const d of dots) {
-                // Slow idle wave across the grid.
-                const wave = reduceMotion ? 0 : Math.sin(d.x * 0.012 + d.y * 0.008 + t * 0.9);
-                let x = d.x, y = d.y;
-                let glow = 0.14 + wave * 0.05;
-                let r = 1;
-                if (pointer.active) {
-                    const dx = d.x - pointer.x, dy = d.y - pointer.y;
-                    const dist = Math.hypot(dx, dy);
-                    const reach = 160;
-                    if (dist < reach) {
-                        const f = 1 - dist / reach;
-                        const push = f * f * 18;
-                        x += (dx / (dist || 1)) * push;
-                        y += (dy / (dist || 1)) * push;
-                        glow += f * 0.75;
-                        r += f * 1.3;
+
+            const focal = Math.min(w, 1200) * 0.9;
+            const camY = -260, camZ = -120;           // camera above and behind the near edge
+            const horizon = h * 0.52;
+            const cy = Math.cos(cam.yaw), sy = Math.sin(cam.yaw);
+            const tilt = 0.32 + cam.pitch;            // camera looks slightly down
+            const cp = Math.cos(tilt), sp = Math.sin(tilt);
+
+            for (let r = 0; r < ROWS; r++) {
+                const z0 = (r / (ROWS - 1)) * SPAN_Z;
+                for (let c = 0; c < COLS; c++) {
+                    const x0 = (c / (COLS - 1) - 0.5) * SPAN_X;
+                    // Rolling hills: two travelling waves plus the pointer ripple.
+                    let y = Math.sin(x0 * 0.004 + t * 0.8) * 38 + Math.cos(z0 * 0.006 - t * 0.6) * 30;
+                    if (ripple.strength > 0.01) {
+                        const d = Math.hypot(x0 - ripple.x, z0 - ripple.z);
+                        y += Math.sin(d * 0.03 - t * 4) * 60 * ripple.strength * Math.exp(-d / 260);
                     }
+                    // Rotate around the vertical axis (yaw), then tilt (pitch).
+                    let x = x0 * cy - z0 * sy * 0.15;
+                    let z = z0 * cy + x0 * sy * 0.15;
+                    let yy = y - camY;
+                    let zz = z - camZ;
+                    const y2 = yy * cp - zz * sp;
+                    const z2 = yy * sp + zz * cp;
+                    if (z2 <= 40) continue;
+                    const scale = focal / z2;
+                    const px = w / 2 + x * scale;
+                    const py = horizon + y2 * scale;
+                    if (px < -10 || px > w + 10 || py < -10 || py > h + 10) continue;
+                    // Nearer points are larger and darker; distant ones fade into the page.
+                    const depth = 1 - r / ROWS;
+                    const alpha = Math.min(0.45, 0.05 + depth * 0.45 * Math.min(1, scale * 1.4)) * Math.min(1, Math.max(0, (py - horizon * 0.55) / 120));
+                    ctx.fillStyle = `rgba(0,0,0,${alpha.toFixed(3)})`;
+                    const size = Math.min(2.6, Math.max(0.6, scale * 1.8));
+                    ctx.fillRect(px - size / 2, py - size / 2, size, size);
                 }
-                // Fade dots out toward the bottom so the field blends into the page.
-                glow *= Math.min(1, (h - d.y) / 160);
-                ctx.fillStyle = `rgba(0,0,0,${Math.max(glow, 0).toFixed(3)})`;
-                ctx.beginPath();
-                ctx.arc(x, y, r, 0, Math.PI * 2);
-                ctx.fill();
             }
         };
 
@@ -180,20 +194,51 @@
         const stop = () => { running = false; cancelAnimationFrame(frame); };
 
         stage.addEventListener('pointermove', (e) => {
-            const rect = canvas.getBoundingClientRect();
-            pointer.x = e.clientX - rect.left; pointer.y = e.clientY - rect.top; pointer.active = true;
-            if (reduceMotion) draw(0);
+            const rect = stage.getBoundingClientRect();
+            const nx = (e.clientX - rect.left) / rect.width - 0.5;   // -0.5 .. 0.5
+            const ny = (e.clientY - rect.top) / rect.height - 0.5;
+            cam.tYaw = nx * 0.35;
+            cam.tPitch = ny * 0.12;
+            ripple.x = nx * SPAN_X * 0.8;
+            ripple.z = Math.max(0, (ny + 0.5)) * SPAN_Z * 0.45 + 100;
+            ripple.target = 1;
         });
-        stage.addEventListener('pointerleave', () => { pointer.active = false; if (reduceMotion) draw(0); });
+        stage.addEventListener('pointerleave', () => { cam.tYaw = 0; cam.tPitch = 0; ripple.target = 0; });
 
-        // Only animate while the hero is on screen and the tab is visible.
         if ('IntersectionObserver' in window) {
             new IntersectionObserver(([entry]) => (entry.isIntersecting ? start() : stop())).observe(stage);
         } else { start(); }
         document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
-
         let resizeTimer;
-        window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(build, 150); });
-        build();
+        window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(resize, 150); });
+        resize();
+    }
+
+    /* ---------- 3D tilt: elements lean toward the pointer, with layered depth ---------- */
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (!reduceMotion && finePointer) {
+        document.querySelectorAll('[data-tilt]').forEach((el) => {
+            const max = Number(el.dataset.tilt) || 8;     // degrees
+            let raf = 0;
+            el.addEventListener('pointermove', (e) => {
+                const rect = el.getBoundingClientRect();
+                const nx = (e.clientX - rect.left) / rect.width - 0.5;
+                const ny = (e.clientY - rect.top) / rect.height - 0.5;
+                cancelAnimationFrame(raf);
+                raf = requestAnimationFrame(() => {
+                    el.style.setProperty('--rx', `${(-ny * max).toFixed(2)}deg`);
+                    el.style.setProperty('--ry', `${(nx * max).toFixed(2)}deg`);
+                    el.style.setProperty('--gx', `${((nx + 0.5) * 100).toFixed(1)}%`);
+                    el.style.setProperty('--gy', `${((ny + 0.5) * 100).toFixed(1)}%`);
+                    el.classList.add('is-tilting');
+                });
+            });
+            el.addEventListener('pointerleave', () => {
+                cancelAnimationFrame(raf);
+                el.style.setProperty('--rx', '0deg');
+                el.style.setProperty('--ry', '0deg');
+                el.classList.remove('is-tilting');
+            });
+        });
     }
 })();
