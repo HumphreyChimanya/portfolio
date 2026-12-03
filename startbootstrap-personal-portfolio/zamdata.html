@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="ZamData Explorer: turns Zambia Statistics Agency bulletins into checkable data, with an API, a dashboard and a claim checker. Built by Humphrey Chimanya." />
+    <meta name="theme-color" content="#ffffff" />
+    <title>ZamData Explorer case study: Humphrey Chimanya</title>
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;display=swap" rel="stylesheet" />
+    <link href="css/styles.css" rel="stylesheet" />
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-nav">
+        <div class="wrap nav-inner">
+            <a class="brand" href="index.html">
+                <span class="brand-mark" aria-hidden="true">HC</span>
+                Humphrey Chimanya
+            </a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu">Menu</button>
+            <nav class="nav-menu" id="site-menu" aria-label="Main">
+                <a href="projects.html" aria-current="page">Work</a>
+                <a href="resume.html">Experience</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main" class="wrap">
+        <header class="page-head zd-head">
+            <p class="ag-kicker rise" style="--d:.05s">Case study</p>
+            <h1 class="split">ZamData Explorer</h1>
+            <p class="rise" style="--d:.45s">Turns Zambia Statistics Agency monthly bulletins, published as PDFs, into checkable data: an ingestion pipeline with quality checks, an open API, a dashboard, and a tool that tests statistics seen on social media against the published figures.</p>
+            <div class="actions rise" style="--d:.6s">
+                <a class="button button-solid" href="https://zamdata-explorer.onrender.com/" target="_blank" rel="noreferrer">Open the live app</a>
+                <a class="button button-line" href="https://github.com/HumphreyChimanya/Zamdata-Explorer" target="_blank" rel="noreferrer">View code on GitHub</a>
+            </div>
+            <p class="zd-wake rise" style="--d:.7s">The live app runs on a free server that sleeps when idle, so the first visit can take about 30 seconds.</p>
+        </header>
+
+        <figure class="browser browser-hero" data-tilt="5">
+            <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>zamdata-explorer.onrender.com</span></div>
+            <img src="assets/zamdata/overview.webp" width="1440" height="900" alt="ZamData Explorer overview page: a headline saying annual inflation fell to 6.7 percent in November 2026, sparklines for food, non-food and trade, a twelve-month inflation chart and a tile map of provincial inflation." />
+        </figure>
+        <p class="zd-caption">The overview. The live app runs on clearly labelled synthetic demo data until real bulletins are loaded.</p>
+
+        <dl class="ag-facts" data-reveal>
+            <div><dt>Type</dt><dd>Data pipeline, API and dashboard</dd></div>
+            <div><dt>Stack</dt><dd>Python, FastAPI, SQLite, Chart.js</dd></div>
+            <div><dt>Indicators</dt><dd>Inflation, 10 provinces, trade</dd></div>
+            <div><dt>Hosting</dt><dd>Docker on Render</dd></div>
+        </dl>
+
+        <section class="block" data-reveal aria-labelledby="zd-why">
+            <h2 id="zd-why">Why it exists</h2>
+            <ul class="ag-limits">
+                <li>Bulletins are published as PDFs, so researchers, journalists and students retype figures by hand to chart a trend.</li>
+                <li>Fake statistics circulate online, and checking one means finding the right bulletin and the right page.</li>
+                <li>Figures get revised, and a plain spreadsheet loses the history.</li>
+            </ul>
+        </section>
+
+        <section class="block" data-reveal aria-labelledby="zd-check">
+            <h2 id="zd-check">Check a claim</h2>
+            <div>
+                <p class="ag-lead">Paste a statistic from a post or a speech. The app reads the indicator, area and month, looks up the published figure, and gives a verdict with the bulletin and page it came from.</p>
+                <figure class="browser" data-tilt="4">
+                    <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>Check a claim</span></div>
+                    <img src="assets/zamdata/check.webp" width="1440" height="900" loading="lazy" alt="Check a claim page: the claim 'Inflation in Copperbelt was 9% in October 2026' gets the verdict Does not match. Claimed 9.0 percent, published 5.6 percent, with the source bulletin file and page number." />
+                </figure>
+                <p class="zd-caption">Numbers always come from the bulletins. An optional local language model can help read messy wording, but it never supplies a figure.</p>
+            </div>
+        </section>
+
+        <section class="block" data-reveal aria-labelledby="zd-tour">
+            <h2 id="zd-tour">The dashboard</h2>
+            <div class="zd-gallery">
+                <figure>
+                    <div class="browser" data-tilt="5">
+                        <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>Data quality</span></div>
+                        <img src="assets/zamdata/quality.webp" width="1440" height="900" loading="lazy" alt="Data quality page: 13 bulletins checked, 1 value rejected as impossible, 1 flagged to check by hand, 1 revision kept, with a donut of every figure read and an issue log." />
+                    </div>
+                    <figcaption><b>Data quality.</b> Every figure is checked before it is stored. An inflation rate of 85% is rejected; trade figures that don’t add up are flagged for a person.</figcaption>
+                </figure>
+                <figure>
+                    <div class="browser" data-tilt="5">
+                        <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>Provinces</span></div>
+                        <img src="assets/zamdata/provinces.webp" width="1440" height="900" loading="lazy" alt="Provinces page: a tile map of Zambia's ten provinces shaded by annual inflation, with Eastern selected showing 7.5 percent, 0.8 points above national, and its trend against the national rate." />
+                    </div>
+                    <figcaption><b>Provinces.</b> A tile map of all ten provinces. Select one to compare it with the national rate.</figcaption>
+                </figure>
+                <figure>
+                    <div class="browser" data-tilt="5">
+                        <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>Inflation</span></div>
+                        <img src="assets/zamdata/inflation.webp" width="1440" height="900" loading="lazy" alt="Inflation page: annual, food and non-food inflation over twelve months, with summary figures for the latest rate, change, highest and lowest." />
+                    </div>
+                    <figcaption><b>Inflation.</b> Annual, food and non-food rates, nationally or for one province. Filters live in the web address, so any view can be shared.</figcaption>
+                </figure>
+                <figure>
+                    <div class="browser" data-tilt="5">
+                        <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>Trade</span></div>
+                        <img src="assets/zamdata/trade.webp" width="1440" height="900" loading="lazy" alt="Trade page: monthly exports and imports bars with a trade balance line, and summary figures for exports, balance and export cover of imports." />
+                    </div>
+                    <figcaption><b>Trade.</b> Exports, imports and the balance, plus how far exports cover imports. Every chart downloads as a PNG.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="block" data-reveal aria-labelledby="zd-how">
+            <h2 id="zd-how">How it works</h2>
+            <div>
+                <ol class="pipeline pipeline-5" aria-label="ZamData pipeline steps">
+                    <li><b>Ingest</b><span>Reads bulletin PDFs, keeping a SHA-256 fingerprint so no file is read twice</span></li>
+                    <li><b>Validate</b><span>Range checks, sudden jumps, exports minus imports equals balance, missing provinces</span></li>
+                    <li><b>Store</b><span>SQLite with the document, page and source text of every value</span></li>
+                    <li><b>Serve</b><span>FastAPI: series, provinces, CSV export, quality report and claim checks</span></li>
+                    <li><b>Show</b><span>Eight-page dashboard in plain JavaScript modules, no build step</span></li>
+                </ol>
+                <div class="zd-phone-row">
+                    <figure class="phone" data-tilt="8">
+                        <img src="assets/zamdata/mobile.webp" width="780" height="1688" loading="lazy" alt="ZamData Explorer overview on a phone: navigation tabs across the top, the 6.7 percent headline and sparklines stacked in one column." />
+                    </figure>
+                    <div>
+                        <h3 class="ag-sub">Built for slow networks and small screens</h3>
+                        <p class="ag-note">Chart.js and the fonts are served from the app itself rather than a CDN, so the dashboard keeps working on slow or patchy connections. The layout collapses to a single column on phones.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="block" data-reveal aria-labelledby="zd-decisions">
+            <h2 id="zd-decisions">Design decisions</h2>
+            <div>
+            <div class="ag-eng">
+                <div>
+                    <h3>Provenance on every value</h3>
+                    <ul><li>A statistics office cares where a number came from more than how it is drawn, so every figure links to its document and page.</li></ul>
+                </div>
+                <div>
+                    <h3>Revisions are history</h3>
+                    <ul><li>When a bulletin revises an earlier month, the old value is kept in a revision table instead of being overwritten.</li></ul>
+                </div>
+                <div>
+                    <h3>Reject or flag</h3>
+                    <ul><li>Impossible values are rejected. Surprising ones are stored and flagged for a person to check.</li></ul>
+                </div>
+            </div>
+            <p class="ag-note zd-demo-note">The demo data plants three faults on purpose: a provincial value typed as 85.0, a re-issued bulletin that revises an earlier month, and a month where the trade figures don’t add up. The quality checks catch all three.</p>
+            </div>
+        </section>
+
+        <section class="block" data-reveal aria-labelledby="zd-stack">
+            <h2 id="zd-stack">Built with</h2>
+            <div>
+                <ul class="tags ag-tags">
+                    <li>Python</li><li>FastAPI</li><li>SQLite</li><li>pytest</li><li>JavaScript modules</li><li>Chart.js</li><li>Ollama (optional)</li><li>Docker</li><li>Render</li>
+                </ul>
+                <div class="actions">
+                    <a class="button button-solid" href="https://zamdata-explorer.onrender.com/" target="_blank" rel="noreferrer">Open the live app</a>
+                    <a class="button button-line" href="https://zamdata-explorer.onrender.com/docs" target="_blank" rel="noreferrer">API reference</a>
+                    <a class="button button-line" href="https://github.com/HumphreyChimanya/Zamdata-Explorer" target="_blank" rel="noreferrer">View code on GitHub</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap footer-inner">
+            <span>© 2026 Humphrey Chimanya</span>
+            <nav aria-label="Elsewhere">
+                <a href="https://www.linkedin.com/in/humphrey-chimanya-567961293" target="_blank" rel="noreferrer">LinkedIn</a>
+                <a href="https://github.com/HumphreyChimanya" target="_blank" rel="noreferrer">GitHub</a>
+                <a href="mailto:chimanyahumphrey704@gmail.com">Email</a>
+            </nav>
+        </div>
+    </footer>
+    <script src="js/scripts.js"></script>
+</body>
+</html>

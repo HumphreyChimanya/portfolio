@@ -385,3 +385,52 @@ h1, h2, h3 { margin: 0; font-weight: 600; line-height: 1.05; letter-spacing: -0.
     .pipeline { grid-template-columns: 1fr; }
     .pipeline li::after { display: none; }
 }
+
+/* ===================== ZamData Explorer: screenshots in browser frames ===================== */
+.browser { margin: 0; background: var(--bg); border: 1px solid #d0d0d0; box-shadow: 0 40px 80px -40px rgba(0,0,0,.4); overflow: hidden; }
+.browser-bar { display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px; background: var(--raise); border-bottom: 1px solid var(--line); }
+.browser-bar i { width: 10px; height: 10px; border-radius: 50%; border: 1px solid #b5b5b5; }
+.browser-bar span { margin-left: 14px; font-size: 0.78rem; color: var(--grey); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.browser img { display: block; width: 100%; height: auto; }
+.browser-hero { margin-top: 8px; }
+
+.zd-head h1 { max-width: none; }
+.zd-wake { font-size: 0.92rem !important; color: var(--grey); margin-top: 16px !important; }
+.zd-caption { color: var(--grey); font-size: 0.92rem; margin: 14px 0 40px; max-width: 70ch; }
+
+.zd-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 32px; }
+.zd-gallery figure { margin: 0; }
+.zd-gallery figcaption { margin-top: 16px; color: var(--grey); font-size: 0.95rem; }
+.zd-gallery figcaption b { color: var(--fg); font-weight: 600; }
+
+.pipeline-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.zd-phone-row { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 48px; align-items: center; margin-top: 56px; }
+.phone { margin: 0; max-width: 240px; border: 8px solid #000; border-radius: 34px; overflow: hidden; background: #000; box-shadow: 0 40px 70px -35px rgba(0,0,0,.45); }
+.phone img { display: block; width: 100%; height: auto; border-radius: 26px; }
+.zd-demo-note { margin-top: 32px; }
+
+/* Home page feature */
+.zd-feature-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+.zd-feature .section-head { font-size: clamp(2rem, 3.6vw, 2.9rem); margin-bottom: 20px; }
+.zd-feature p:not(.kicker-dark) { color: var(--grey); font-size: 1.1rem; }
+.kicker-dark { font-weight: 500; font-size: 0.95rem; margin-bottom: 14px; }
+
+/* Work page thumbnail */
+.project-shot { display: block; margin: 24px 0 20px; border: 1px solid #d0d0d0; overflow: hidden; }
+.project-shot img { display: block; width: 100%; height: auto; transition: transform .6s cubic-bezier(.16,1,.3,1); }
+.project-shot:hover img { transform: scale(1.02); }
+
+@media (max-width: 960px) {
+    .pipeline-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 16px; }
+    .pipeline-5 li::after { display: none; }
+    .zd-feature-inner { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+    .zd-gallery { grid-template-columns: 1fr; }
+    .zd-phone-row { grid-template-columns: 1fr; justify-items: start; }
+}
+@media (max-width: 640px) {
+    .pipeline-5 { grid-template-columns: 1fr; }
+    .project-link + .project-link { margin-left: 0; }
+    .project-link { display: block; width: fit-content; }
+}
