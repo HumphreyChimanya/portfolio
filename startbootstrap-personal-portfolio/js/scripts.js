@@ -133,6 +133,7 @@
         // Camera tilt eases toward the pointer; ripple centre follows it on the terrain.
         const cam = { yaw: 0, pitch: 0, tYaw: 0, tPitch: 0 };
         const ripple = { x: 0, z: 0, strength: 0, target: 0 };
+        const pointer = { sx: 0, sy: 0, active: false }; // cursor position on the canvas
 
         const resize = () => {
             dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -156,6 +157,8 @@
             const cy = Math.cos(cam.yaw), sy = Math.sin(cam.yaw);
             const tilt = 0.32 + cam.pitch;            // camera looks slightly down
             const cp = Math.cos(tilt), sp = Math.sin(tilt);
+            // Track the terrain point drawn nearest the cursor, so the ripple lands right under it.
+            let nearest = { d: Infinity, x: 0, z: 0 };
 
             for (let r = 0; r < ROWS; r++) {
                 const z0 = (r / (ROWS - 1)) * SPAN_Z;
@@ -163,9 +166,11 @@
                     const x0 = (c / (COLS - 1) - 0.5) * SPAN_X;
                     // Rolling hills: two travelling waves plus the pointer ripple.
                     let y = Math.sin(x0 * 0.004 + t * 0.8) * 38 + Math.cos(z0 * 0.006 - t * 0.6) * 30;
+                    let glow = 0; // how strongly the cursor ripple touches this point (0..1)
                     if (ripple.strength > 0.01) {
                         const d = Math.hypot(x0 - ripple.x, z0 - ripple.z);
                         y += Math.sin(d * 0.03 - t * 4) * 60 * ripple.strength * Math.exp(-d / 260);
+                        glow = ripple.strength * Math.exp(-d / 90);
                     }
                     // Rotate around the vertical axis (yaw), then tilt (pitch).
                     let x = x0 * cy - z0 * sy * 0.15;
@@ -179,14 +184,24 @@
                     const px = w / 2 + x * scale;
                     const py = horizon + y2 * scale;
                     if (px < -10 || px > w + 10 || py < -10 || py > h + 10) continue;
+                    if (pointer.active) {
+                        const dd = (px - pointer.sx) ** 2 + (py - pointer.sy) ** 2;
+                        if (dd < nearest.d) nearest = { d: dd, x: x0, z: z0 };
+                    }
                     // Nearer points are larger and darker; distant ones fade into the page.
                     const depth = 1 - r / ROWS;
                     const alpha = Math.min(0.45, 0.05 + depth * 0.45 * Math.min(1, scale * 1.4)) * Math.min(1, Math.max(0, (py - horizon * 0.55) / 120));
-                    ctx.fillStyle = `rgba(0,0,0,${alpha.toFixed(3)})`;
+                    // Points under the ripple glow in the signal orange.
+                    ctx.fillStyle = glow > 0.25
+                        ? `rgba(242,90,20,${Math.min(0.9, alpha + glow * 0.6).toFixed(3)})`
+                        : `rgba(0,0,0,${alpha.toFixed(3)})`;
                     const size = Math.min(2.6, Math.max(0.6, scale * 1.8));
                     ctx.fillRect(px - size / 2, py - size / 2, size, size);
                 }
             }
+            // Move the ripple to the point under the cursor; fade it when the cursor is off the terrain.
+            if (pointer.active && nearest.d < 90 * 90) { ripple.x = nearest.x; ripple.z = nearest.z; ripple.target = 1; }
+            else ripple.target = 0;
         };
 
         const loop = (time) => { draw(time); frame = requestAnimationFrame(loop); };
@@ -199,11 +214,11 @@
             const ny = (e.clientY - rect.top) / rect.height - 0.5;
             cam.tYaw = nx * 0.35;
             cam.tPitch = ny * 0.12;
-            ripple.x = nx * SPAN_X * 0.8;
-            ripple.z = Math.max(0, (ny + 0.5)) * SPAN_Z * 0.45 + 100;
-            ripple.target = 1;
+            pointer.sx = e.clientX - rect.left;
+            pointer.sy = e.clientY - rect.top;
+            pointer.active = true;
         });
-        stage.addEventListener('pointerleave', () => { cam.tYaw = 0; cam.tPitch = 0; ripple.target = 0; });
+        stage.addEventListener('pointerleave', () => { cam.tYaw = 0; cam.tPitch = 0; pointer.active = false; ripple.target = 0; });
 
         if ('IntersectionObserver' in window) {
             new IntersectionObserver(([entry]) => (entry.isIntersecting ? start() : stop())).observe(stage);
