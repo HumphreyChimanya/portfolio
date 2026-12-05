@@ -485,3 +485,18 @@ h1, h2, h3 { margin: 0; font-weight: 600; line-height: 1.05; letter-spacing: -0.
 @media (max-width: 640px) {
     .nav-menu a[aria-current="page"] { box-shadow: none; text-decoration-color: var(--orange); text-decoration-thickness: 2px; }
 }
+
+/* ===================== About page ===================== */
+.about-head { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
+.about-head p { font-size: 1.3rem; max-width: 38ch; }
+.about-portrait { max-width: 340px; }
+.about-bio p { font-size: 1.15rem; line-height: 1.7; max-width: 62ch; }
+.about-bio a { text-decoration-color: var(--orange); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.about-bio a:hover { text-decoration-thickness: 4px; }
+.principles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.about-cta .ag-lead { max-width: 40ch; }
+@media (max-width: 860px) {
+    .about-head { grid-template-columns: 1fr; }
+    .about-portrait { order: -1; justify-self: start; max-width: 300px; }
+    .principles { grid-template-columns: 1fr; }
+}
