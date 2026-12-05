@@ -500,3 +500,59 @@ h1, h2, h3 { margin: 0; font-weight: 600; line-height: 1.05; letter-spacing: -0.
     .about-portrait { order: -1; justify-self: start; max-width: 300px; }
     .principles { grid-template-columns: 1fr; }
 }
+
+/* ===================== Unslop pass: quieter type, honest motion, 3D that shows the work ===================== */
+/* Type: hierarchy from size, not weight */
+h1, h2, h3 { font-weight: 500; }
+.hero h1, .page-head h1 { font-weight: 500; letter-spacing: -0.035em; line-height: 1.02; }
+.feature h2 { letter-spacing: -0.03em; }
+.big-email { font-weight: 500; letter-spacing: -0.035em; }
+.outcomes strong { font-weight: 500; }
+.pipeline b, .zd-gallery figcaption b { font-weight: 500; }
+
+/* Skills row: a static list, no marquee */
+.ticker { -webkit-mask-image: none; mask-image: none; padding-block: 20px; }
+.ticker-track { width: auto; flex-wrap: wrap; row-gap: 8px; animation: none !important; }
+.ticker-track li { padding-right: 0; font-size: 1rem; }
+.ticker-track li::after { display: none; }
+
+/* Status dot is a status, not a pulse */
+.live-dot::after { display: none; }
+
+/* Drone survey: a field of crop plots in real 3D. Height is crop vigour; the scan flags low-vigour zones in orange */
+.survey { position: relative; margin: 0; width: 100%; max-width: 440px; justify-self: center; display: grid; justify-items: center; gap: 16px; }
+.survey-plane { --top: #d6d6d6; --base: #000; --south: #3a3a3a; --west: #262626; position: relative; width: 74%; aspect-ratio: 1; margin-block: 8%; display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; transform: rotateX(58deg) rotateZ(-38deg); transform-style: preserve-3d; }
+.survey-plane .cell { position: relative; transform-style: preserve-3d; --z: calc(var(--h) * 40px); }
+.survey-plane .cell i { position: absolute; inset: 0; transform: translateZ(var(--z)); background: color-mix(in srgb, var(--top) calc(30% + var(--h) * 60%), var(--base)); }
+.survey-plane .cell::before { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: var(--z); transform-origin: bottom; transform: rotateX(-90deg); background: var(--south); }
+.survey-plane .cell::after { content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: var(--z); transform-origin: left; transform: rotateY(-90deg); background: var(--west); }
+.survey-plane .cell.hot i { background: var(--orange); }
+.survey-plane .cell.hot::before { background: #b8410c; }
+.survey-plane .cell.hot::after { background: #8f330a; }
+.survey-scan { position: absolute; left: -4%; right: -4%; top: 0; height: 2px; background: var(--orange); transform: translateZ(64px); opacity: 0; pointer-events: none; }
+.survey figcaption { font-size: 0.85rem; color: var(--grey-dark); text-align: center; max-width: 34ch; }
+.survey-light .survey-plane { --top: #1f1f1f; --base: #f0f0f0; --south: #9a9a9a; --west: #7a7a7a; }
+.survey-light figcaption { color: var(--grey); }
+@media (prefers-reduced-motion: no-preference) {
+    /* Hot plots read as ordinary crop until the scan line reaches their row */
+    .js .survey:not(.is-visible) .cell.hot i { background: color-mix(in srgb, var(--top) 40%, var(--base)); }
+    .js .survey:not(.is-visible) .cell.hot::before { background: var(--south); }
+    .js .survey:not(.is-visible) .cell.hot::after { background: var(--west); }
+    .survey-plane .cell.hot i, .survey-plane .cell.hot::before, .survey-plane .cell.hot::after { transition: background-color .3s ease var(--d, 0s); }
+    .js .survey.is-visible .survey-scan { animation: survey-scan 1.8s cubic-bezier(.45,0,.55,1) .3s both; }
+    @keyframes survey-scan { 0% { opacity: 0; top: 0; } 8% { opacity: 1; } 92% { opacity: 1; } 100% { opacity: 0; top: 100%; } }
+}
+
+/* Gyro is gone; survey takes its place in the responsive rules */
+@media (max-width: 860px) {
+    .survey { max-width: 320px; justify-self: start; }
+    .ag-head .survey { order: -1; max-width: 280px; }
+}
+
+/* Scroll depth: product windows lean back in perspective and settle flat as they reach the middle of the screen */
+.js [data-depth], .js:not(.reduce-motion) [data-tilt][data-depth].is-visible {
+    transform: perspective(1400px) rotateX(calc(var(--rx, 0deg) + var(--srx, 0deg))) rotateY(calc(var(--ry, 0deg) + var(--sry, 0deg)));
+    transform-origin: 50% 100%;
+}
+.js [data-depth]:not(.is-tilting) { transition: transform .5s cubic-bezier(.22,1,.36,1); }
+.ticker-track.wrap { max-width: 1200px; margin-inline: auto; padding-inline: var(--gutter); column-gap: 28px; }

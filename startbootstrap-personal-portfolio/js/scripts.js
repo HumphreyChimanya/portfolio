@@ -229,6 +229,50 @@
         resize();
     }
 
+    /* ---------- Drone survey field: 10 x 10 crop plots, height = vigour, hot = flagged zone ---------- */
+    document.querySelectorAll('[data-survey]').forEach((plane) => {
+        const N = 10;
+        const hot = new Set(['2,6', '3,6', '2,7', '3,7', '4,7', '7,2', '7,3', '6,3']);
+        const frag = document.createDocumentFragment();
+        for (let r = 0; r < N; r++) {
+            for (let c = 0; c < N; c++) {
+                const isHot = hot.has(`${r},${c}`);
+                const h = isHot
+                    ? 0.1 + ((r + c) % 2) * 0.06
+                    : Math.min(1, Math.max(0.22, 0.58 + 0.24 * Math.sin(c * 0.8 + r * 0.35) + 0.16 * Math.cos(r * 0.9 - c * 0.4)));
+                const cell = document.createElement('span');
+                cell.className = isHot ? 'cell hot' : 'cell';
+                cell.style.setProperty('--h', h.toFixed(3));
+                cell.style.setProperty('--d', `${(0.3 + (r / (N - 1)) * 1.8).toFixed(2)}s`);
+                cell.appendChild(document.createElement('i'));
+                frag.appendChild(cell);
+            }
+        }
+        const scan = document.createElement('span');
+        scan.className = 'survey-scan';
+        frag.appendChild(scan);
+        plane.appendChild(frag);
+    });
+
+    /* ---------- Scroll depth: windows lean back until they reach the middle of the screen ---------- */
+    const deep = [...document.querySelectorAll('[data-depth]')];
+    if (deep.length && !reduceMotion) {
+        let ticking = false;
+        const update = () => {
+            ticking = false;
+            const vh = window.innerHeight;
+            deep.forEach((el) => {
+                const rect = el.getBoundingClientRect();
+                const p = Math.max(0, Math.min(1, (rect.top + rect.height / 2 - vh * 0.5) / (vh * 0.6)));
+                el.style.setProperty('--srx', `${(p * 24).toFixed(2)}deg`);
+                el.style.setProperty('--sry', `${(p * -8).toFixed(2)}deg`);
+            });
+        };
+        window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+        window.addEventListener('resize', update);
+        update();
+    }
+
     /* ---------- 3D tilt: elements lean toward the pointer, with layered depth ---------- */
     const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
     if (!reduceMotion && finePointer) {
