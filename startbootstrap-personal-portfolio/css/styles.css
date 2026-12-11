@@ -556,3 +556,10 @@ h1, h2, h3 { font-weight: 500; }
 }
 .js [data-depth]:not(.is-tilting) { transition: transform .5s cubic-bezier(.22,1,.36,1); }
 .ticker-track.wrap { max-width: 1200px; margin-inline: auto; padding-inline: var(--gutter); column-gap: 28px; }
+
+/* AgriGuard screenshots */
+.ag-hero-shot { margin: 0 0 clamp(48px, 6vw, 80px); }
+.feature .browser-dark { border-color: #3a3a3a; box-shadow: 0 40px 80px -30px rgba(0,0,0,.8); }
+.feature .browser-dark .browser-bar { background: #1a1a1a; border-bottom-color: #2a2a2a; }
+.feature .browser-dark .browser-bar i { border-color: #555; }
+.feature .browser-dark .browser-bar span { color: var(--grey-dark); }
