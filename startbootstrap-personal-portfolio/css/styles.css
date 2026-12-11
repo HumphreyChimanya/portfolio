@@ -563,3 +563,10 @@ h1, h2, h3 { font-weight: 500; }
 .feature .browser-dark .browser-bar { background: #1a1a1a; border-bottom-color: #2a2a2a; }
 .feature .browser-dark .browser-bar i { border-color: #555; }
 .feature .browser-dark .browser-bar span { color: var(--grey-dark); }
+
+/* About: certifications grouped by field */
+.entry-note { color: var(--grey); font-size: 0.95rem; margin: 4px 0 0; }
+.cert-groups { display: grid; gap: 48px; }
+.cert-groups h3 { font-size: 1rem; font-weight: 500; color: var(--grey); margin-bottom: 12px; letter-spacing: 0; }
+.cert-groups .certs span { white-space: nowrap; font-variant-numeric: tabular-nums; }
+@media (max-width: 860px) { .cert-groups .certs span { white-space: normal; } }
